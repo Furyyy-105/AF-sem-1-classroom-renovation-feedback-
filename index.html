@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjab University Jhelum - Classroom Renovation Feedback</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(to bottom, #f0f4f8, #d9e2ec); /* Soft gradient */
+            color: #333;
+            text-align: center;
+        }
+        h1 {
+            color: #007bff; /* University blue theme */
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        #welcome-section {
+            display: block; /* Shown first */
+        }
+        #form-section, #thank-you-section {
+            display: none; /* Hidden initially */
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            text-align: left;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .rating {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-direction: row-reverse;
+        }
+        .rating input {
+            display: none;
+        }
+        .rating label {
+            font-size: 40px;
+            color: #ddd;
+            cursor: pointer;
+            margin: 0 5px;
+            transition: color 0.2s;
+        }
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #ffd700; /* Gold stars */
+        }
+        button {
+            padding: 12px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #next-btn {
+            width: auto;
+        }
+        .hashtag {
+            font-size: 16px;
+            color: #007bff;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Punjab University Jhelum Classroom Renovation Project</h1>
+
+    <!-- Welcome Section -->
+    <div id="welcome-section" class="section">
+        <p>Welcome beautiful students!</p>
+        <button id="next-btn">Next</button>
+    </div>
+
+    <!-- Form Section -->
+    <div id="form-section" class="section">
+        <form id="feedback-form">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="semester">Your Semester:</label>
+            <input type="text" id="semester" name="semester" required>
+
+            <label for="department">Your Department:</label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Law">Law</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="English">English</option>
+                <!-- Add more departments as needed for Punjab University Jhelum -->
+                <option value="Other">Other</option>
+            </select>
+
+            <label>How do you rate the renovation? (Out of 5 Stars)</label>
+            <div class="rating">
+                <input type="radio" id="star5" name="rating" value="5" required><label for="star5">⭐</label>
+                <input type="radio" id="star4" name="rating" value="4"><label for="star4">⭐</label>
+                <input type="radio" id="star3" name="rating" value="3"><label for="star3">⭐</label>
+                <input type="radio" id="star2" name="rating" value="2"><label for="star2">⭐</label>
+                <input type="radio" id="star1" name="rating" value="1"><label for="star1">⭐</label>
+            </div>
+
+            <label for="review">Your Review:</label>
+            <textarea id="review" name="review" rows="6" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Thank You Section -->
+    <div id="thank-you-section" class="section">
+        <p>Thanks for your precious time and your reviews!</p>
+        <p class="hashtag">#CampusRenovationFeedback</p>
+    </div>
+
+    <script>
+        // Show form after next button
+        document.getElementById('next-btn').addEventListener('click', function() {
+            document.getElementById('welcome-section').style.display = 'none';
+            document.getElementById('form-section').style.display = 'block';
+        });
+
+        // Handle form submission
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default submit (for demo; replace with actual action if using backend)
+            
+            // Optional: Send data to backend (e.g., Formspree)
+            // const formData = new FormData(this);
+            // fetch('https://formspree.io/f/your-form-id', { method: 'POST', body: formData });
+
+            // Show thank you
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('thank-you-section').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
